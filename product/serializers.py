@@ -26,7 +26,7 @@ class ProductSerializer(serializers.ModelSerializer):
 
 
 class ProductWithReviewsSerializer(serializers.ModelSerializer):
-    # reviews = ReviewSerializer(many=True, read_only=True)
+   
     rating = serializers.SerializerMethodField()
 
     class Meta:

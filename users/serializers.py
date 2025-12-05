@@ -7,7 +7,7 @@ User = get_user_model()
 
 
 class UserRegistrationSerializer(serializers.ModelSerializer):
-    """Сериализатор для регистрации нового пользователя"""
+    
     
     password = serializers.CharField(
         write_only=True,
@@ -33,7 +33,7 @@ class UserRegistrationSerializer(serializers.ModelSerializer):
         }
     
     def validate_phone_number(self, value):
-        """Валидация номера телефона"""
+        
         manager = CustomUserManager()
         try:
             manager._validate_phone_number(value, is_superuser=False)
@@ -42,19 +42,19 @@ class UserRegistrationSerializer(serializers.ModelSerializer):
         return value
     
     def validate(self, data):
-        """Проверка что пароли совпадают"""
+        
         if data.get('password') != data.pop('password2'):
             raise serializers.ValidationError({'password': 'Пароли не совпадают'})
         return data
     
     def create(self, validated_data):
-        """Создание нового пользователя"""
+        
         user = User.objects.create_user(**validated_data)
         return user
 
 
 class UserLoginSerializer(serializers.Serializer):
-    """Сериализатор для логина пользователя"""
+    
     
     email = serializers.EmailField(
         help_text='Email пользователя'
@@ -68,7 +68,7 @@ class UserLoginSerializer(serializers.Serializer):
     refresh = serializers.SerializerMethodField()
     
     def get_access(self, obj):
-        """Получить access token"""
+       
         request = self.context.get('request')
         user = request.user if request else None
         if user and user.is_authenticated:
@@ -77,7 +77,7 @@ class UserLoginSerializer(serializers.Serializer):
         return None
     
     def get_refresh(self, obj):
-        """Получить refresh token"""
+        
         request = self.context.get('request')
         user = request.user if request else None
         if user and user.is_authenticated:
@@ -86,7 +86,7 @@ class UserLoginSerializer(serializers.Serializer):
         return None
     
     def validate(self, data):
-        """Проверка email и пароля"""
+       
         email = data.get('email')
         password = data.get('password')
         
@@ -106,8 +106,7 @@ class UserLoginSerializer(serializers.Serializer):
 
 
 class UserDetailSerializer(serializers.ModelSerializer):
-    """Сериализатор для отображения информации о пользователе"""
-    
+   
     class Meta:
         model = User
         fields = ['id', 'email', 'first_name', 'last_name', 'phone_number', 'is_active', 'created_at', 'updated_at']
@@ -118,7 +117,7 @@ class UserDetailSerializer(serializers.ModelSerializer):
 
 
 class UserUpdateSerializer(serializers.ModelSerializer):
-    """Сериализатор для обновления информации о пользователе"""
+  
     
     class Meta:
         model = User
@@ -131,7 +130,7 @@ class UserUpdateSerializer(serializers.ModelSerializer):
 
 
 class ChangePasswordSerializer(serializers.Serializer):
-    """Сериализатор для смены пароля"""
+   
     
     old_password = serializers.CharField(
         write_only=True,

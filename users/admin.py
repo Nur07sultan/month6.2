@@ -5,7 +5,7 @@ from .models import CustomUser
 
 @admin.register(CustomUser)
 class CustomUserAdmin(BaseUserAdmin):
-    """Админ интерфейс для кастомного пользователя"""
+    
     
     list_display = ['email', 'first_name', 'last_name', 'phone_number', 'is_active', 'created_at']
     list_filter = ['is_active', 'is_staff', 'is_superuser', 'created_at']

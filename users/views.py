@@ -17,24 +17,12 @@ User = get_user_model()
 
 
 class UserViewSet(viewsets.ModelViewSet):
-    """
-    ViewSet для управления пользователями.
-    
-    Доступные actions:
-    - list: Список всех пользователей (только админ)
-    - create: Регистрация нового пользователя
-    - retrieve: Получить информацию о пользователе
-    - update: Обновить информацию о пользователе
-    - login: Логин пользователя
-    - me: Получить информацию о текущем пользователе
-    - change_password: Изменить пароль
-    """
-    
+  
     queryset = User.objects.all()
     serializer_class = UserDetailSerializer
     
     def get_permissions(self):
-        """Определение прав доступа для разных действий"""
+       
         if self.action in ['create', 'login']:
             permission_classes = [AllowAny]
         elif self.action in ['list']:
@@ -45,7 +33,7 @@ class UserViewSet(viewsets.ModelViewSet):
         return [permission() for permission in permission_classes]
     
     def get_serializer_class(self):
-        """Выбор сериализатора в зависимости от действия"""
+      
         if self.action == 'create':
             return UserRegistrationSerializer
         elif self.action == 'login':
@@ -59,15 +47,7 @@ class UserViewSet(viewsets.ModelViewSet):
     
     @action(detail=False, methods=['post'], permission_classes=[AllowAny])
     def login(self, request):
-        """
-        Логин пользователя и получение JWT токенов.
         
-        Body:
-        {
-            "email": "user@example.com",
-            "password": "password123"
-        }
-        """
         serializer = self.get_serializer(data=request.data, context={'request': request})
         if serializer.is_valid():
             user = serializer.validated_data.get('user')
@@ -83,22 +63,13 @@ class UserViewSet(viewsets.ModelViewSet):
     
     @action(detail=False, methods=['get'], permission_classes=[IsAuthenticated])
     def me(self, request):
-        """Получить информацию о текущем пользователе"""
+        
         serializer = UserDetailSerializer(request.user)
         return Response(serializer.data)
     
     @action(detail=False, methods=['post'], permission_classes=[IsAuthenticated])
     def change_password(self, request):
-        """
-        Изменить пароль пользователя.
-        
-        Body:
-        {
-            "old_password": "old_password123",
-            "new_password": "new_password123",
-            "new_password2": "new_password123"
-        }
-        """
+ 
         serializer = ChangePasswordSerializer(data=request.data)
         if serializer.is_valid():
             user = request.user
@@ -117,7 +88,7 @@ class UserViewSet(viewsets.ModelViewSet):
         return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
     
     def create(self, request, *args, **kwargs):
-        """Регистрация нового пользователя"""
+        
         serializer = self.get_serializer(data=request.data)
         if serializer.is_valid():
             user = serializer.save()

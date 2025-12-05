@@ -5,7 +5,7 @@ from .managers import CustomUserManager
 
 
 class CustomUser(AbstractBaseUser, PermissionsMixin):
-    """Кастомная модель пользователя с email-аутентификацией"""
+    
     
     email = models.EmailField(
         unique=True,
@@ -41,5 +41,5 @@ class CustomUser(AbstractBaseUser, PermissionsMixin):
         return self.email
     
     def save(self, *args, **kwargs):
-        """Сохранение пользователя"""
+        
         super().save(*args, **kwargs)
